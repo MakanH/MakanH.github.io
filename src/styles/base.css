@@ -580,8 +580,10 @@ mark {
   transition-delay: calc(var(--i, 0) * 140ms), calc(var(--i, 0) * 140ms + 300ms);
 }
 
-.js .redact ::selection,
-.js .redact::selection {
+/* Only hide selected text while the bar still covers it; once revealed it
+   highlights like any other text */
+.js .redact:not(.is-open) ::selection,
+.js .redact:not(.is-open)::selection {
   color: transparent;
 }
 

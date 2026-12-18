@@ -886,3 +886,36 @@ h1.cover__title {
     text-align: left;
   }
 }
+
+/* A faded still of the project behind its card (home page) */
+.cover__body {
+  isolation: isolate;
+}
+
+.cover__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  opacity: 0.26;
+  filter: blur(2.5px) saturate(0.8);
+  transform: scale(1.04);
+  -webkit-mask-image: linear-gradient(105deg, transparent 38%, #000 95%);
+  mask-image: linear-gradient(105deg, transparent 38%, #000 95%);
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-inout);
+}
+
+.cover:hover .cover__bg {
+  opacity: 0.3;
+}
+
+@media (max-width: 900px) {
+  .cover__bg {
+    -webkit-mask-image: linear-gradient(180deg, transparent 35%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 35%, #000 100%);
+  }
+}

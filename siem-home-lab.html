@@ -177,20 +177,16 @@
           <div class="cover__body">
             <div class="cover__lead">
               <h1 class="cover__title"><span lang="en">SIEM Home Lab</span><span lang="fr">Laboratoire SIEM</span></h1>
-              <p class="lede">
-                <span lang="en">A segmented network, a SIEM, and three attacks it had to catch.</span>
-                <span lang="fr">Un réseau segmenté, un SIEM, et trois attaques qu’il devait détecter.</span>
-              </p>
               <p class="cover__desc" lang="en">
-                A self-built SOC lab. pfSense splits a VirtualBox network into a corporate LAN, a DMZ and a SIEM subnet,
-                and Wazuh watches a Windows domain controller and a Linux endpoint. Then I attack it from Kali and check
-                that <span class="redact">every move gets caught</span>.
-              </p>
+                I built a small SOC from scratch. pfSense splits my VirtualBox network into a corporate LAN, a DMZ and a
+                SIEM subnet, and Wazuh watches a Windows domain controller and a Linux endpoint. Then I attack it from
+                Kali and check that <span class="redact">every move gets caught</span>.
+                </p>
               <p class="cover__desc" lang="fr">
-                Un laboratoire SOC que j’ai bâti moi-même. pfSense divise un réseau VirtualBox en un LAN d’entreprise, une
+                J’ai bâti un petit SOC à partir de zéro. pfSense divise mon réseau VirtualBox en un LAN d’entreprise, une
                 DMZ et un sous-réseau SIEM, et Wazuh surveille un contrôleur de domaine Windows et un poste Linux. Ensuite,
                 je l’attaque depuis Kali et je vérifie que <span class="redact">chaque geste est détecté</span>.
-              </p>
+                </p>
               <div class="cover__actions">
                 <a class="btn" href="https://github.com/MakanH/soc-siem-homelab" target="_blank" rel="noopener">
                   <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
@@ -246,7 +242,6 @@
               <li><a href="#detections"><span class="toc__n">5.0</span><span lang="en">Detections</span><span lang="fr">Détections</span></a></li>
               <li><a href="#findings"><span class="toc__n">6.0</span><span lang="en">Findings</span><span lang="fr">Constats</span></a></li>
               <li><a href="#remediation"><span class="toc__n">7.0</span><span lang="en">Remediation</span><span lang="fr">Correctifs</span></a></li>
-              <li><a href="#lessons"><span class="toc__n">8.0</span><span lang="en">Lessons</span><span lang="fr">Leçons</span></a></li>
             </ol>
           </nav>
 
@@ -256,20 +251,20 @@
               <h2 class="part__h" id="summary-h" data-reveal><span class="part__n">1.0</span><span lang="en">Summary</span><span lang="fr">Résumé</span></h2>
               <ul class="points" data-reveal-group>
                 <li>
-                  <span lang="en"><b>Segmented by design.</b> Corporate LAN, DMZ and SIEM zones behind pfSense, default-deny, with a justification for every rule.</span>
-                  <span lang="fr"><b>Segmenté dès la conception.</b> LAN d’entreprise, DMZ et zone SIEM derrière pfSense, en refus par défaut, avec une justification pour chaque règle.</span>
+                  <span lang="en"><b>I segmented it first.</b> Corporate LAN, DMZ and SIEM zones sit behind pfSense, default-deny, and I wrote down a reason for every rule I allowed.</span>
+                  <span lang="fr"><b>J’ai d’abord segmenté.</b> Le LAN d’entreprise, la DMZ et la zone SIEM sont derrière pfSense, en refus par défaut, et j’ai justifié par écrit chaque règle que j’ai permise.</span>
                 </li>
                 <li>
-                  <span lang="en"><b>One place to watch.</b> Wazuh aggregates security logs from Active Directory and Linux endpoints for real-time alerting.</span>
-                  <span lang="fr"><b>Un seul endroit à surveiller.</b> Wazuh agrège les journaux de sécurité d’Active Directory et des postes Linux pour alerter en temps réel.</span>
+                  <span lang="en"><b>I watch it from one place.</b> Wazuh collects the security logs from Active Directory and the Linux endpoint and alerts me in real time.</span>
+                  <span lang="fr"><b>Je surveille tout au même endroit.</b> Wazuh recueille les journaux de sécurité d’Active Directory et du poste Linux et m’alerte en temps réel.</span>
                 </li>
                 <li>
-                  <span lang="en"><b>Hand-written detections.</b> A C# log generator, a custom XML decoder and three chained correlation rules that escalate a brute force from a level-5 event to a level-12 alert.</span>
-                  <span lang="fr"><b>Des détections écrites à la main.</b> Un générateur de journaux en C#, un décodeur XML personnalisé et trois règles de corrélation chaînées qui font passer une force brute d’un événement de niveau 5 à une alerte de niveau 12.</span>
+                  <span lang="en"><b>I wrote my own detections.</b> A C# log generator, a custom XML decoder and three chained correlation rules that escalate a brute force from a level-5 event to a level-12 alert.</span>
+                  <span lang="fr"><b>J’ai écrit mes propres détections.</b> Un générateur de journaux en C#, un décodeur XML personnalisé et trois règles de corrélation chaînées qui font passer une force brute d’un événement de niveau 5 à une alerte de niveau 12.</span>
                 </li>
                 <li>
-                  <span lang="en"><b>Proven under attack.</b> Three scenarios run from Kali, all three detected, with two playbooks mapped to ATT&amp;CK T1046 and T1110.</span>
-                  <span lang="fr"><b>Éprouvé sous attaque.</b> Trois scénarios lancés depuis Kali, tous les trois détectés, avec deux playbooks associés à ATT&amp;CK T1046 et T1110.</span>
+                  <span lang="en"><b>Then I attacked it.</b> I ran three scenarios from Kali, Wazuh caught all three, and I wrote two playbooks mapped to ATT&amp;CK T1046 and T1110.</span>
+                  <span lang="fr"><b>Puis je l’ai attaqué.</b> J’ai lancé trois scénarios depuis Kali, Wazuh les a tous détectés, et j’ai rédigé deux playbooks associés à ATT&amp;CK T1046 et T1110.</span>
                 </li>
               </ul>
             </section>
@@ -473,79 +468,9 @@
                 </table>
               </div>
 
-              <h3 class="part__sub" data-reveal>5.2 <span lang="en">The log line</span><span lang="fr">La ligne de journal</span></h3>
-              <figure class="codefig" data-reveal>
-                <figcaption><b>CustomApp</b><span><span lang="en">written by the C# log generator</span><span lang="fr">produite par le générateur de journaux C#</span></span></figcaption>
-                <pre class="code"><code>Jun 07 14:03:11 APPSRV CustomApp: action=LOGIN_FAILED user=jdoe srcip=10.10.10.20 reason=bad_password</code></pre>
-              </figure>
-
-              <h3 class="part__sub" data-reveal>5.3 <span lang="en">The decoder</span><span lang="fr">Le décodeur</span></h3>
-              <figure class="codefig" data-reveal>
-                <figcaption><b>detections/decoders/local_decoder.xml</b><span>Wazuh</span></figcaption>
-                <pre class="code"><code>&lt;decoder name="customapp"&gt;
-  &lt;program_name&gt;^CustomApp$&lt;/program_name&gt;
-&lt;/decoder&gt;
-
-&lt;decoder name="customapp-fields"&gt;
-  &lt;parent&gt;customapp&lt;/parent&gt;
-  &lt;regex&gt;action=(\S+) user=(\S+) srcip=(\S+) reason=(\S+)&lt;/regex&gt;
-  &lt;order&gt;app_action, user, srcip, reason&lt;/order&gt;
-&lt;/decoder&gt;</code></pre>
-              </figure>
               <p class="part__note" data-reveal>
-                <span lang="en">The action is stored as <code>app_action</code>: <code>action</code> is a reserved static field in Wazuh and cannot be matched in rules.</span>
-                <span lang="fr">L’action est enregistrée sous <code>app_action</code> : <code>action</code> est un champ statique réservé dans Wazuh et ne peut pas servir dans les règles.</span>
-              </p>
-
-              <h3 class="part__sub" data-reveal>5.4 <span lang="en">The correlation rules</span><span lang="fr">Les règles de corrélation</span></h3>
-              <figure class="codefig" data-reveal>
-                <figcaption><b>detections/rules/local_rules.xml</b><span>Wazuh</span></figcaption>
-                <pre class="code"><code>&lt;group name="customapp,authentication,"&gt;
-
-  &lt;rule id="100100" level="3"&gt;
-    &lt;decoded_as&gt;customapp&lt;/decoded_as&gt;
-    &lt;description&gt;CustomApp event logged.&lt;/description&gt;
-  &lt;/rule&gt;
-
-  &lt;rule id="100101" level="5"&gt;
-    &lt;if_sid&gt;100100&lt;/if_sid&gt;
-    &lt;field name="app_action"&gt;LOGIN_FAILED&lt;/field&gt;
-    &lt;description&gt;CustomApp: failed login for user $(user) from $(srcip).&lt;/description&gt;
-    &lt;group&gt;authentication_failed,&lt;/group&gt;
-    &lt;mitre&gt;
-      &lt;id&gt;T1110&lt;/id&gt;
-    &lt;/mitre&gt;
-  &lt;/rule&gt;
-
-  <span class="c">&lt;!-- Correlation: 5+ failures from the SAME source ip within 120 seconds. --&gt;</span>
-  &lt;rule id="100102" level="10" frequency="5" timeframe="120"&gt;
-    &lt;if_matched_sid&gt;100101&lt;/if_matched_sid&gt;
-    &lt;same_srcip /&gt;
-    &lt;description&gt;CustomApp: possible brute force - 5+ failed logins from $(srcip) in 120s.&lt;/description&gt;
-    &lt;group&gt;authentication_failures,brute_force,&lt;/group&gt;
-    &lt;mitre&gt;
-      &lt;id&gt;T1110&lt;/id&gt;
-    &lt;/mitre&gt;
-  &lt;/rule&gt;
-
-  <span class="c">&lt;!-- A successful login from that same source shortly after the burst = likely compromise. --&gt;</span>
-  &lt;rule id="100103" level="12" timeframe="300"&gt;
-    &lt;if_sid&gt;100100&lt;/if_sid&gt;
-    &lt;field name="app_action"&gt;LOGIN_SUCCESS&lt;/field&gt;
-    &lt;if_matched_sid&gt;100102&lt;/if_matched_sid&gt;
-    &lt;same_srcip /&gt;
-    &lt;description&gt;CustomApp: successful login from $(srcip) following a brute-force burst - possible account compromise.&lt;/description&gt;
-    &lt;group&gt;authentication_success,account_compromise,&lt;/group&gt;
-    &lt;mitre&gt;
-      &lt;id&gt;T1110&lt;/id&gt;
-    &lt;/mitre&gt;
-  &lt;/rule&gt;
-
-&lt;/group&gt;</code></pre>
-              </figure>
-              <p class="part__note" data-reveal>
-                <span lang="en">Validated with <code>wazuh-logtest</code> before reloading the manager, then driven end to end by the log generator: <code>dotnet run -- --scenario compromise</code>.</span>
-                <span lang="fr">Validées avec <code>wazuh-logtest</code> avant de recharger le gestionnaire, puis mises à l’épreuve de bout en bout par le générateur de journaux : <code>dotnet run -- --scenario compromise</code>.</span>
+                <span lang="en">I tested every rule with wazuh-logtest before reloading the manager, then ran the whole compromise scenario end to end with my log generator.</span>
+                <span lang="fr">J’ai testé chaque règle avec wazuh-logtest avant de recharger le gestionnaire, puis j’ai rejoué tout le scénario de compromission de bout en bout avec mon générateur de journaux.</span>
               </p>
             </section>
 
@@ -637,37 +562,6 @@
                   </p>
                 </li>
               </ol>
-            </section>
-
-            <!-- 8.0 Lessons -->
-            <section class="part" id="lessons" aria-labelledby="lessons-h">
-              <h2 class="part__h" id="lessons-h" data-reveal><span class="part__n">8.0</span><span lang="en">Lessons learned</span><span lang="fr">Leçons apprises</span></h2>
-              <ol class="findings" data-reveal-group>
-                <li class="finding">
-                  <p class="finding__id">L-01 <span class="finding__tag">Wazuh</span></p>
-                  <h3><span lang="en">Check the disk before the install.</span><span lang="fr">Vérifier le disque avant l’installation.</span></h3>
-                  <p>
-                    <span lang="en">Ubuntu's guided LVM install gave the root volume only 24 GB of the 50 GB disk, and the Wazuh dashboard ran out of space mid-install. On a server that unpacks large packages, extend the volume to the whole disk first.</span>
-                    <span lang="fr">L’installation LVM guidée d’Ubuntu n’a donné que 24 Go des 50 Go du disque au volume racine, et le tableau de bord Wazuh a manqué d’espace en pleine installation. Sur un serveur qui décompresse de gros paquets, il faut d’abord étendre le volume à tout le disque.</span>
-                  </p>
-                </li>
-                <li class="finding">
-                  <p class="finding__id">L-02 <span class="finding__tag">Windows Server</span></p>
-                  <h3><span lang="en">Use the vendor's ISO.</span><span lang="fr">Utiliser l’ISO de l’éditeur.</span></h3>
-                  <p>
-                    <span lang="en">A repackaged Windows Server ISO would not boot under BIOS or UEFI. The official Microsoft evaluation ISO booted straight away, with the VM's firmware set to EFI.</span>
-                    <span lang="fr">Une ISO Windows Server reconditionnée refusait de démarrer, en BIOS comme en UEFI. L’ISO d’évaluation officielle de Microsoft a démarré tout de suite, avec le micrologiciel de la VM réglé sur EFI.</span>
-                  </p>
-                </li>
-                <li class="finding">
-                  <p class="finding__id">L-03 <span class="finding__tag"><span lang="en">Triage</span><span lang="fr">Triage</span></span></p>
-                  <h3><span lang="en">Recon comes first.</span><span lang="fr">La reconnaissance vient en premier.</span></h3>
-                  <p>
-                    <span lang="en">A scan is usually the opening move. When one fires, check what the same source does next: here, it moved on to an SMB brute force against the domain controller.</span>
-                    <span lang="fr">Un balayage est souvent le premier coup. Quand il se déclenche, il faut regarder ce que la même source fait ensuite : ici, elle est passée à une force brute SMB contre le contrôleur de domaine.</span>
-                  </p>
-                </li>
-              </ol>
 
               <nav class="pager">
                 <a href="./#projects">
@@ -680,6 +574,7 @@
                 </a>
               </nav>
             </section>
+
           </div>
         </div>
       </div>

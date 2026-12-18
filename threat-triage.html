@@ -177,22 +177,18 @@
           <div class="cover__body">
             <div class="cover__lead">
               <h1 class="cover__title"><span lang="en">Automated Threat Triage</span><span lang="fr">Triage automatisé des menaces</span></h1>
-              <p class="lede">
-                <span lang="en">A suspicious email goes in. A verdict comes out, with its reasons attached.</span>
-                <span lang="fr">Un courriel suspect entre. Un verdict en sort, avec ses raisons.</span>
-              </p>
               <p class="cover__desc" lang="en">
-                A SOAR-inspired Python pipeline for the first pass on a suspicious email. It pulls the indicators out of a
-                raw <code>.eml</code>, checks them against VirusTotal and AbuseIPDB, and scores the email from 0 to 100.
-                <span class="redact">Every point comes with a reason</span>, so an analyst sees the evidence and not just
-                the total.
-              </p>
+                I wrote this Python pipeline, inspired by SOAR tools, to take the first pass on a suspicious email. It
+                pulls the indicators out of a raw <code>.eml</code>, checks them against VirusTotal and AbuseIPDB, and
+                scores the email from 0 to 100. <span class="redact">Every point comes with a reason</span>, so an analyst
+                sees the evidence and not just the total.
+                </p>
               <p class="cover__desc" lang="fr">
-                Un pipeline Python inspiré du SOAR pour le premier tri d’un courriel suspect. Il extrait les indicateurs
-                d’un fichier <code>.eml</code> brut, les vérifie auprès de VirusTotal et d’AbuseIPDB, puis donne au
-                courriel une note de 0 à 100. <span class="redact">Chaque point est justifié</span>, pour que l’analyste
-                voie les preuves et pas seulement le total.
-              </p>
+                J’ai écrit ce pipeline Python, inspiré des outils SOAR, pour faire le premier tri d’un courriel suspect. Il
+                extrait les indicateurs d’un fichier <code>.eml</code> brut, les vérifie auprès de VirusTotal et
+                d’AbuseIPDB, puis donne au courriel une note de 0 à 100. <span class="redact">Chaque point est
+                justifié</span>, pour que l’analyste voie les preuves et pas seulement le total.
+                </p>
               <div class="cover__actions">
                 <a class="btn" href="https://github.com/MakanH/phishing-triage-pipeline" target="_blank" rel="noopener">
                   <svg class="icon" aria-hidden="true"><use href="#i-github" /></svg>
@@ -247,11 +243,10 @@
               <li><a href="#method"><span class="toc__n">2.0</span><span lang="en">Method</span><span lang="fr">Méthode</span></a></li>
               <li><a href="#timeline"><span class="toc__n">3.0</span><span lang="en">Timeline</span><span lang="fr">Déroulement</span></a></li>
               <li><a href="#evidence"><span class="toc__n">4.0</span><span lang="en">Evidence</span><span lang="fr">Preuves</span></a></li>
-              <li><a href="#terminal"><span class="toc__n">5.0</span><span lang="en">Terminal</span><span lang="fr">Terminal</span></a></li>
-              <li><a href="#tests"><span class="toc__n">6.0</span><span lang="en">Tests</span><span lang="fr">Tests</span></a></li>
-              <li><a href="#attack"><span class="toc__n">7.0</span>ATT&amp;CK</a></li>
-              <li><a href="#findings"><span class="toc__n">8.0</span><span lang="en">Findings</span><span lang="fr">Constats</span></a></li>
-              <li><a href="#remediation"><span class="toc__n">9.0</span><span lang="en">Remediation</span><span lang="fr">Correctifs</span></a></li>
+              <li><a href="#tests"><span class="toc__n">5.0</span><span lang="en">Tests</span><span lang="fr">Tests</span></a></li>
+              <li><a href="#attack"><span class="toc__n">6.0</span>ATT&amp;CK</a></li>
+              <li><a href="#findings"><span class="toc__n">7.0</span><span lang="en">Findings</span><span lang="fr">Constats</span></a></li>
+              <li><a href="#remediation"><span class="toc__n">8.0</span><span lang="en">Remediation</span><span lang="fr">Correctifs</span></a></li>
             </ol>
           </nav>
 
@@ -261,20 +256,20 @@
               <h2 class="part__h" id="summary-h" data-reveal><span class="part__n">1.0</span><span lang="en">Summary</span><span lang="fr">Résumé</span></h2>
               <ul class="points" data-reveal-group>
                 <li>
-                  <span lang="en"><b>Pulls the indicators.</b> Regex extraction of IOCs (IPs, URLs, domains, file hashes) straight from raw <code>.eml</code> files.</span>
-                  <span lang="fr"><b>Extrait les indicateurs.</b> Extraction par regex des IOC (adresses IP, URL, domaines, empreintes de fichiers) directement à partir de fichiers <code>.eml</code> bruts.</span>
+                  <span lang="en"><b>It pulls the indicators.</b> I used regex to extract the IOCs (IPs, URLs, domains, file hashes) straight from raw <code>.eml</code> files.</span>
+                  <span lang="fr"><b>Il extrait les indicateurs.</b> J’ai utilisé des regex pour extraire les IOC (adresses IP, URL, domaines, empreintes de fichiers) directement à partir de fichiers <code>.eml</code> bruts.</span>
                 </li>
                 <li>
-                  <span lang="en"><b>Checks them against threat intel.</b> VirusTotal and AbuseIPDB REST APIs, with per-indicator caching and an offline fallback.</span>
-                  <span lang="fr"><b>Les vérifie auprès du renseignement sur les menaces.</b> API REST de VirusTotal et d’AbuseIPDB, avec mise en cache par indicateur et repli hors ligne.</span>
+                  <span lang="en"><b>It checks them against threat intel.</b> I query the VirusTotal and AbuseIPDB REST APIs, cache each indicator, and fall back to offline mode when there is no API key.</span>
+                  <span lang="fr"><b>Il les vérifie auprès du renseignement sur les menaces.</b> J’interroge les API REST de VirusTotal et d’AbuseIPDB, je mets chaque indicateur en cache et je passe en mode hors ligne quand il n’y a pas de clé d’API.</span>
                 </li>
                 <li>
-                  <span lang="en"><b>Tuned, not guessed.</b> Adjusted the scoring weights to fix a false negative: 3 of 3 phishing test emails flagged, zero false positives.</span>
-                  <span lang="fr"><b>Ajusté, pas deviné.</b> Poids de pointage ajustés pour corriger un faux négatif : 3 courriels d’hameçonnage de test sur 3 signalés, aucun faux positif.</span>
+                  <span lang="en"><b>I tuned it instead of guessing.</b> When a phishing email slipped through, I adjusted the scoring weights. Now all 3 phishing test emails are flagged, with zero false positives.</span>
+                  <span lang="fr"><b>Je l’ai ajusté au lieu de deviner.</b> Quand un courriel d’hameçonnage est passé entre les mailles, j’ai ajusté les poids. Maintenant, les 3 courriels de test sont signalés, sans aucun faux positif.</span>
                 </li>
                 <li>
-                  <span lang="en"><b>Tested and reportable.</b> 36 unit tests behind a 0-100 scoring engine that writes JSON and HTML triage reports.</span>
-                  <span lang="fr"><b>Testé et documenté.</b> 36 tests unitaires derrière un moteur de pointage de 0 à 100 qui produit des rapports de triage JSON et HTML.</span>
+                  <span lang="en"><b>I tested it.</b> 36 unit tests cover the 0–100 scoring engine and the JSON and HTML triage reports it writes.</span>
+                  <span lang="fr"><b>Je l’ai testé.</b> 36 tests unitaires couvrent le moteur de pointage de 0 à 100 et les rapports de triage JSON et HTML qu’il produit.</span>
                 </li>
               </ul>
             </section>
@@ -283,28 +278,11 @@
             <section class="part" id="method" aria-labelledby="method-h">
               <h2 class="part__h" id="method-h" data-reveal><span class="part__n">2.0</span><span lang="en">Method</span><span lang="fr">Méthode</span></h2>
               <p class="part__intro" data-reveal>
-                <span lang="en">Threat-intel hits are weighted heaviest because they are the hardest evidence. The email's own red flags are weak alone and strong together, the way an analyst weighs clues that agree.</span>
-                <span lang="fr">Les résultats du renseignement sur les menaces pèsent le plus lourd, parce que ce sont les preuves les plus solides. Les signaux propres au courriel sont faibles seuls et forts ensemble, comme un analyste qui pèse des indices concordants.</span>
+                <span lang="en">I weighted threat-intel hits heaviest, because they are the hardest evidence. The email's own red flags are weak alone and strong together, the way an analyst weighs clues that agree.</span>
+                <span lang="fr">J’ai donné le plus de poids aux résultats du renseignement sur les menaces, parce que ce sont les preuves les plus solides. Les signaux propres au courriel sont faibles seuls et forts ensemble, comme un analyste qui pèse des indices concordants.</span>
               </p>
               <div class="model" id="model" data-num="2.1" data-reveal></div>
 
-              <h3 class="part__sub" data-reveal>2.2 <span lang="en">The compound rule, in code</span><span lang="fr">La règle composée, dans le code</span></h3>
-              <figure class="codefig" data-reveal>
-                <figcaption><b>src/triage/score.py</b><span>Python</span></figcaption>
-                <pre class="code"><code>    <span class="c"># Compound signal: multiple independent phishing indicators together are
-    # far stronger than any one alone (mirrors analyst reasoning).</span>
-    weak_signal_count = sum(
-        1 for r in reasons
-        if any(k in r.lower() for k in
-               ("urgency", "impersonation", "macro", "double extension"))
-    )
-    if weak_signal_count &gt;= 2 and iocs.urls:
-        score += 20
-        reasons.append(
-            f"Multiple phishing indicators ({weak_signal_count}) combined with an "
-            "actionable link (compound risk)"
-        )</code></pre>
-              </figure>
             </section>
 
             <!-- 3.0 Timeline -->
@@ -366,45 +344,16 @@
               <div class="stills stills--single" id="triage-stills" data-reveal-group></div>
             </section>
 
-            <!-- 5.0 Terminal -->
-            <section class="part" id="terminal" aria-labelledby="terminal-h">
-              <h2 class="part__h" id="terminal-h" data-reveal><span class="part__n">5.0</span><span lang="en">In the terminal</span><span lang="fr">Dans le terminal</span></h2>
-              <p class="part__intro" data-reveal>
-                <span lang="en">The same run as Exhibit 02-A, from the command line. It also works without API keys: <code>--offline</code> skips the network and scores the structure alone.</span>
-                <span lang="fr">Le même traitement que la pièce 02-A, en ligne de commande. Il fonctionne aussi sans clés d’API : <code>--offline</code> saute le réseau et note seulement la structure.</span>
-              </p>
-              <figure class="codefig" data-reveal>
-                <figcaption><b>python -m triage samples/*.eml</b><span><span lang="en">example output, from the README</span><span lang="fr">exemple de sortie, tiré du README</span></span></figcaption>
-                <pre class="code"><code><span class="p">$</span> python -m triage samples/*.eml
-Triaging 4 email(s)...
-
-<span class="v">[SUSPICIOUS]</span>  50/100  samples/01-credential-phish.eml
-           Urgent: Your account will be suspended in 24 hours
-<span class="v">[SUSPICIOUS]</span>  55/100  samples/02-invoice-attachment.eml
-           Invoice #INV-2026-0918 - Payment Overdue
-<span class="r">[MALICIOUS]</span>  90/100  samples/03-malware-link.eml
-           Your package could not be delivered
-<span class="p">[BENIGN]</span>   0/100  samples/04-legitimate-newsletter.eml
-           Your weekly digest
-
-Summary: 1 malicious, 2 suspicious, 1 benign</code></pre>
-              </figure>
-              <p class="part__note" data-reveal>
-                <span lang="en">The exit code follows the worst verdict (2 malicious, 1 suspicious, 0 clean), so a script or a CI job can act on the result.</span>
-                <span lang="fr">Le code de sortie suit le pire verdict (2 pour malveillant, 1 pour suspect, 0 pour propre), pour qu’un script ou une tâche d’intégration continue puisse réagir au résultat.</span>
-              </p>
-            </section>
-
             <!-- 6.0 Tests -->
             <section class="part" id="tests" aria-labelledby="tests-h">
-              <h2 class="part__h" id="tests-h" data-reveal><span class="part__n">6.0</span><span lang="en">Tests</span><span lang="fr">Tests</span></h2>
+              <h2 class="part__h" id="tests-h" data-reveal><span class="part__n">5.0</span><span lang="en">Tests</span><span lang="fr">Tests</span></h2>
               <p class="part__intro" data-reveal>
                 <span lang="en">36 pytest tests, one file per stage of the pipeline.</span>
                 <span lang="fr">36 tests pytest, un fichier par étape du pipeline.</span>
               </p>
               <div class="tblwrap" data-reveal tabindex="0" role="region" aria-labelledby="tests-cap">
                 <table class="tbl">
-                  <caption id="tests-cap">6.1 <span lang="en">Test files</span><span lang="fr">Fichiers de tests</span></caption>
+                  <caption id="tests-cap">5.1 <span lang="en">Test files</span><span lang="fr">Fichiers de tests</span></caption>
                   <thead>
                     <tr>
                       <th scope="col"><span lang="en">File</span><span lang="fr">Fichier</span></th>
@@ -423,35 +372,22 @@ Summary: 1 malicious, 2 suspicious, 1 benign</code></pre>
                 </table>
               </div>
 
-              <h3 class="part__sub" data-reveal>6.2 <span lang="en">A report can't be turned into an attack</span><span lang="fr">Un rapport ne peut pas devenir une attaque</span></h3>
-              <figure class="codefig" data-reveal>
-                <figcaption><b>tests/test_report.py</b><span>pytest</span></figcaption>
-                <pre class="code"><code>def test_html_escapes_content(tmp_path):
-    alerts = [ScoredAlert(subject="&lt;script&gt;x&lt;/script&gt;", sender="a@b.com",
-                          score=0, verdict="Benign", reasons=["ok"],
-                          enrichment=[], iocs={})]
-    path = tmp_path / "r.html"
-    write_html(alerts, str(path))
-    html = path.read_text()
-    <span class="c"># Jinja2 autoescape should neutralize the script tag</span>
-    assert "&lt;script&gt;x&lt;/script&gt;" not in html</code></pre>
-              </figure>
               <p class="part__note" data-reveal>
-                <span lang="en">The emails being triaged are hostile by definition, so the report must never run what they contain.</span>
-                <span lang="fr">Les courriels triés sont hostiles par définition : le rapport ne doit jamais exécuter ce qu’ils contiennent.</span>
+                <span lang="en">One of these tests feeds a script tag through as an email subject and checks that the HTML report escapes it. The emails I triage are hostile by definition, so the report must never run what they contain.</span>
+                <span lang="fr">L’un de ces tests fait passer une balise script comme objet de courriel et vérifie que le rapport HTML l’échappe. Les courriels que je trie sont hostiles par définition : le rapport ne doit jamais exécuter ce qu’ils contiennent.</span>
               </p>
             </section>
 
             <!-- 7.0 ATT&CK -->
             <section class="part" id="attack" aria-labelledby="attack-h">
-              <h2 class="part__h" id="attack-h" data-reveal><span class="part__n">7.0</span><span lang="en">MITRE ATT&amp;CK mapping</span><span lang="fr">Correspondance MITRE ATT&amp;CK</span></h2>
+              <h2 class="part__h" id="attack-h" data-reveal><span class="part__n">6.0</span><span lang="en">MITRE ATT&amp;CK mapping</span><span lang="fr">Correspondance MITRE ATT&amp;CK</span></h2>
               <p class="part__intro" data-reveal>
                 <span lang="en">The pipeline works at the initial-access stage. A SIEM like the one in Project 1 catches what happens if a lure gets through.</span>
                 <span lang="fr">Le pipeline intervient à l’étape de l’accès initial. Un SIEM comme celui du projet 1 détecte ce qui se passe si un leurre passe malgré tout.</span>
               </p>
               <div class="tblwrap" data-reveal tabindex="0" role="region" aria-labelledby="attack-cap">
                 <table class="tbl">
-                  <caption id="attack-cap">7.1 <span lang="en">Techniques</span><span lang="fr">Techniques</span></caption>
+                  <caption id="attack-cap">6.1 <span lang="en">Techniques</span><span lang="fr">Techniques</span></caption>
                   <thead>
                     <tr>
                       <th scope="col">Technique</th>
@@ -472,11 +408,11 @@ Summary: 1 malicious, 2 suspicious, 1 benign</code></pre>
 
             <!-- 8.0 Findings -->
             <section class="part" id="findings" aria-labelledby="findings-h">
-              <h2 class="part__h" id="findings-h" data-reveal><span class="part__n">8.0</span><span lang="en">Findings</span><span lang="fr">Constats</span></h2>
+              <h2 class="part__h" id="findings-h" data-reveal><span class="part__n">7.0</span><span lang="en">Findings</span><span lang="fr">Constats</span></h2>
               <ol class="findings" data-reveal-group>
                 <li class="finding">
                   <p class="finding__id">F-01 <span class="finding__tag"><span lang="en">False negative</span><span lang="fr">Faux négatif</span></span></p>
-                  <h3><span lang="en">The first weights let a credential phish through.</span><span lang="fr">Les premiers poids laissaient passer un hameçonnage d’identifiants.</span></h3>
+                  <h3><span lang="en">My first weights let a credential phish through.</span><span lang="fr">Mes premiers poids laissaient passer un hameçonnage d’identifiants.</span></h3>
                   <p>
                     <span lang="en">A lookalike sender domain plus urgency language scored 20 out of 100: benign. Either clue alone can be innocent. Together, with a link to click, they are textbook credential phishing.</span>
                     <span lang="fr">Un domaine d’expéditeur sosie et un langage d’urgence donnaient 20 sur 100 : bénin. Chaque indice seul peut être innocent. Ensemble, avec un lien sur lequel cliquer, c’est un cas typique d’hameçonnage d’identifiants.</span>
@@ -503,26 +439,26 @@ Summary: 1 malicious, 2 suspicious, 1 benign</code></pre>
 
             <!-- 9.0 Remediation -->
             <section class="part" id="remediation" aria-labelledby="remediation-h">
-              <h2 class="part__h" id="remediation-h" data-reveal><span class="part__n">9.0</span><span lang="en">Remediation</span><span lang="fr">Correctifs</span></h2>
+              <h2 class="part__h" id="remediation-h" data-reveal><span class="part__n">8.0</span><span lang="en">Remediation</span><span lang="fr">Correctifs</span></h2>
               <p class="part__intro" data-reveal>
-                <span lang="en">What changed after the false negative, and the safeguards around the pipeline.</span>
-                <span lang="fr">Ce qui a changé après le faux négatif, et les protections autour du pipeline.</span>
+                <span lang="en">What I changed after the false negative, and the safeguards I put around the pipeline.</span>
+                <span lang="fr">Ce que j’ai changé après le faux négatif, et les protections que j’ai mises autour du pipeline.</span>
               </p>
               <ol class="actions" data-reveal-group>
                 <li>
                   <span class="actions__id">R-01</span>
                   <span class="pill pill--pass"><span lang="en">Done</span><span lang="fr">Fait</span></span>
                   <p>
-                    <span lang="en"><b>Doubled the lookalike-domain weight</b>, from 10 points to 20: these domains are registered specifically to deceive.</span>
-                    <span lang="fr"><b>Doublé le poids du domaine sosie</b>, de 10 à 20 points : ces domaines sont enregistrés expressément pour tromper.</span>
+                    <span lang="en"><b>I doubled the lookalike-domain weight</b>, from 10 points to 20: these domains are registered specifically to deceive.</span>
+                    <span lang="fr"><b>J’ai doublé le poids du domaine sosie</b>, de 10 à 20 points : ces domaines sont enregistrés expressément pour tromper.</span>
                   </p>
                 </li>
                 <li>
                   <span class="actions__id">R-02</span>
                   <span class="pill pill--pass"><span lang="en">Done</span><span lang="fr">Fait</span></span>
                   <p>
-                    <span lang="en"><b>Added a 20-point compound bonus</b> for two or more weak signals plus a clickable link. The missed email now scores 50: suspicious.</span>
-                    <span lang="fr"><b>Ajouté un bonus composé de 20 points</b> pour deux signaux faibles ou plus avec un lien cliquable. Le courriel manqué obtient maintenant 50 : suspect.</span>
+                    <span lang="en"><b>I added a 20-point compound bonus</b> for two or more weak signals plus a clickable link. The missed email now scores 50: suspicious.</span>
+                    <span lang="fr"><b>J’ai ajouté un bonus composé de 20 points</b> pour deux signaux faibles ou plus avec un lien cliquable. Le courriel manqué obtient maintenant 50 : suspect.</span>
                   </p>
                 </li>
                 <li>

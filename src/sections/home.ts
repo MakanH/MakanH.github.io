@@ -385,18 +385,9 @@ export function initHome(): Home {
   return {
     ready,
     intro(): void {
-      const lines = $$('[data-intro-line]', hero);
-      const rest = $$('[data-intro]', hero);
-      if (motion.calm) {
-        gsap.set([...lines, ...rest], { opacity: 1, clearProps: 'transform' });
-        return;
-      }
-      gsap.fromTo(lines, { yPercent: 108 }, { yPercent: 0, duration: 1.05, ease: 'power4.out', stagger: 0.09, delay: 0.05, clearProps: 'transform' });
-      gsap.fromTo(
-        rest,
-        { opacity: 0, y: 16 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08, delay: 0.35, clearProps: 'transform' },
-      );
+      // The entrance itself is CSS (home.css): this only staggers it
+      $$('[data-intro-line]', hero).forEach((el, i) => el.style.setProperty('--i', String(i)));
+      $$('[data-intro]', hero).forEach((el, i) => el.style.setProperty('--i', String(i)));
     },
   };
 }
